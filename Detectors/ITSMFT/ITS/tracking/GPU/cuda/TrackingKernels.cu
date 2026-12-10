@@ -1537,7 +1537,7 @@ struct RofZKey {
   GPUd() uint64_t operator()(const int i) const
   {
     const uint32_t bits = z[i] == 0.f ? 0u : o2::gpu::CAMath::Float2UIntReint(z[i]); // -0 == +0, as for operator<
-    const uint32_t ordered = (bits & 0x80000000u) ? ~bits : (bits | 0x80000000u);     // unsigned order == float order
+    const uint32_t ordered = (bits & 0x80000000u) ? ~bits : (bits | 0x80000000u);    // unsigned order == float order
     return (static_cast<uint64_t>(rof[i]) << 32) | ordered;
   }
 };
